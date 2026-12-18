@@ -17,5 +17,17 @@ jobs:
           java-version: "21"
           cache: maven
 
-      - name: Build
-        run: mvn -B compile
+      - name: Resolver as dependencias do projeto
+        run: mvn -B dependency:resolve
+
+      - name: Buildar o sistema
+        run: mvn -B test-compile
+
+      - name: Executar os testes unitarios
+        run: mvn -B test
+
+      - name: Construir imagem Docker da aplicacao
+        run: docker build -t application:prod-test .
+
+      - name: Iniciar container Docker
+        run: docker run -d --name app-prod-test -p 8080:8080 application:prod-test
